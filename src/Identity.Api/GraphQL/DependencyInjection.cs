@@ -1,0 +1,21 @@
+using Identity.Api.GraphQL.Errors;
+
+namespace Identity.Api.GraphQL;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddGraphQLApi(this IServiceCollection services, IHostEnvironment environment)
+    {
+        services
+            .AddGraphQLServer()
+            // Apollo Federation v2 subgraph: exposes `_service { sdl }` so the
+            // gateway (insurance-graphql-gateway) can compose it into the supergraph.
+            .AddApolloFederation()
+            .AddQueryType<Query>()
+            .AddErrorFilter<ApplicationErrorFilter>()
+            .ModifyRequestOptions(options =>
+                options.IncludeExceptionDetails = environment.IsDevelopment());
+
+        return services;
+    }
+}
