@@ -1,6 +1,8 @@
 # syntax=docker/dockerfile:1
 
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+# Build with the SDK pinned in global.json (10.0.4xx); it compiles the net8.0 projects.
+# The runtime stage below stays on ASP.NET Core 8, the framework the app targets.
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Restore first to leverage layer caching
