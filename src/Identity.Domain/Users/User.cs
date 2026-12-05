@@ -217,7 +217,7 @@ public sealed class User : AggregateRoot<UserId>
 
         if (!role.IsAvailableTo(TenantId))
         {
-            throw new DomainException("user.role_other_tenant", $"Role '{role.Name}' belongs to another tenant.");
+            throw new DomainException("user.role_other_tenant", $"Role '{role.Code}' belongs to another tenant.");
         }
 
         if (expiresAt <= utcNow)

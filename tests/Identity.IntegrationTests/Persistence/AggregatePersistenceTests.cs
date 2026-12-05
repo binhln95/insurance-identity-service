@@ -124,7 +124,7 @@ public class AggregatePersistenceTests(PostgresFixture fixture)
         var tenant = Tenant.Create(TenantCode.Create(UniqueCode()), "Acme Insurance", TenantType.Insurer, Now);
         var policyRead = await db.Permissions.SingleAsync(p => p.Code == PermissionCode.Create("policy:read"));
 
-        var role = Role.CreateTenantRole(tenant.Id, "underwriter", null, Now);
+        var role = Role.CreateTenantRole(tenant.Id, "UNDERWRITER", "Underwriter", null, Now);
         role.Grant(policyRead.Id, Now);
 
         var user = User.Register(tenant, Email.Create("Jane@Acme.com"), "Jane", UserType.Staff, "hash", Now);

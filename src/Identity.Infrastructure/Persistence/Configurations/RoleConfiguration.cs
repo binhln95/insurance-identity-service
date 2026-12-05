@@ -1,6 +1,7 @@
 using Identity.Domain.Permissions;
 using Identity.Domain.Roles;
 using Identity.Domain.Tenants;
+using Identity.Infrastructure.Persistence.Seed;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -15,11 +16,12 @@ internal sealed class RoleConfiguration : IEntityTypeConfiguration<Role>
         builder.HasKey(r => r.Id);
         builder.Property(r => r.Id).ValueGeneratedNever();
 
+        builder.Property(r => r.Code).HasMaxLength(Role.CodeMaxLength);
         builder.Property(r => r.Name).HasMaxLength(Role.NameMaxLength);
         builder.Property(r => r.Description).HasMaxLength(Role.DescriptionMaxLength);
 
-        // One name per tenant; NULLS NOT DISTINCT makes system role names (tenant_id NULL) unique too.
-        builder.HasIndex(r => new { r.TenantId, r.Name }).IsUnique().AreNullsDistinct(false);
+        // One code per tenant; NULLS NOT DISTINCT makes system role codes (tenant_id NULL) unique too.
+        builder.HasIndex(r => new { r.TenantId, r.Code }).IsUnique().AreNullsDistinct(false);
 
         builder.HasOne<Tenant>()
             .WithMany()
@@ -30,6 +32,19 @@ internal sealed class RoleConfiguration : IEntityTypeConfiguration<Role>
             .WithOne()
             .HasForeignKey(rp => rp.RoleId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasData(RbacCatalog.Roles.Select(r => new
+        {
+            Id = new RoleId(r.Id),
+            TenantId = (TenantId?)null,
+            r.Code,
+            r.Name,
+            Description = (string?)r.Description,
+            IsSystem = true,
+            CreatedAt = RbacCatalog.SeededAt,
+            UpdatedAt = RbacCatalog.SeededAt,
+            Version = 1L,
+        }));
     }
 }
 
@@ -47,5 +62,11 @@ internal sealed class RolePermissionConfiguration : IEntityTypeConfiguration<Rol
             .OnDelete(DeleteBehavior.Cascade);
 
         builder.HasIndex(rp => rp.PermissionId);
+
+        builder.HasData(RbacCatalog.RolePermissions().Select(rp => new
+        {
+            RoleId = new RoleId(rp.RoleId),
+            PermissionId = new PermissionId(rp.PermissionId),
+        }));
     }
 }

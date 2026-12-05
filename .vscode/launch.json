@@ -16,6 +16,8 @@
         "uriFormat": "%s/graphql/"
       },
       "env": {
+        // Lets the net8.0 app run when only a newer .NET runtime (e.g. 10) is installed.
+        "DOTNET_ROLL_FORWARD": "Major",
         "ASPNETCORE_ENVIRONMENT": "Development",
         "ASPNETCORE_URLS": "http://localhost:5007",
         "Database__ApplyMigrationsOnStartup": "true",

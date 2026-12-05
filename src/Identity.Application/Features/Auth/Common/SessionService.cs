@@ -66,7 +66,7 @@ public sealed class SessionService(
         }
     }
 
-    /// <summary>Resolves the user's currently active roles into role names and permission codes.</summary>
+    /// <summary>Resolves the user's currently active roles into role codes and permission codes.</summary>
     public async Task<UserAccess> GetAccessAsync(User user, CancellationToken cancellationToken)
     {
         var now = clock.UtcNow;
@@ -81,7 +81,7 @@ public sealed class SessionService(
         var granted = await permissions.GetByIdsAsync(permissionIds, cancellationToken);
 
         return new UserAccess(
-            userRoles.Select(r => r.Name).Order().ToList(),
+            userRoles.Select(r => r.Code).Order().ToList(),
             granted.Select(p => p.Code.Value).Order().ToList());
     }
 

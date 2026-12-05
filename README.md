@@ -82,8 +82,8 @@ Each aggregate is a consistency boundary: it is loaded and saved as a whole thro
 |---|---|---|
 | `Tenant` | — | `Code` is a unique slug. The platform tenant cannot be suspended. `Settings` (password, lockout, MFA policy) is a value object, validated as a whole. |
 | `User` | `UserRole` | Registers only into an active tenant; starts `Pending` until the email is verified. Locks after the tenant's failed-login limit. Can only receive a system role or a role of its own tenant. Every credential or role change rotates `SecurityStamp` (carried in access tokens as `sstamp`). `Delete` anonymises personal data (right to erasure) and keeps only the id. |
-| `Role` | `RolePermission` | `TenantId = null` means a system role, shared by all tenants and read-only. Names are unique per tenant. `SetPermissions` raises one event with the granted and revoked difference. |
-| `Permission` | — | Reference data in `resource:action` form, seeded by migration (`PermissionConfiguration.Seed`). |
+| `Role` | `RolePermission` | `TenantId = null` means a system role, shared by all tenants and read-only. `Code` (UPPER_SNAKE_CASE, e.g. `CLAIMS_OFFICER`) is the stable identifier, unique per tenant; `Name` is the display name. `SetPermissions` raises one event with the granted and revoked difference. |
+| `Permission` | — | Reference data in `resource:action` form. The permissions, the 10 system roles and their mapping (RBAC Catalog v1) are seeded by migration from `Persistence/Seed/RbacCatalog.cs`. |
 | `ApiClient` | — | Machine-to-machine client. Scopes are permission codes. Cannot authenticate when disabled or when its secret has expired. |
 | `RefreshToken` | — | One token of a sign-in session; only its SHA-256 hash is stored. `Rotate` revokes it and issues the next token in the same `FamilyId`, keeping the original expiry (refreshing never extends a session). A rotated token presented again marks the family as stolen. |
 | `VerificationToken` | — | Single-use email token (`EmailVerification`, `PasswordReset`); hash only. Can be consumed once, before expiry, for its own purpose. Issuing a new one voids the previous one. |
@@ -193,7 +193,7 @@ All operations are on `/graphql`. Tenants are identified by `tenantCode`. In dev
 
 Send the access token as `Authorization: Bearer <accessToken>`.
 
-**Access token claims:** `sub` (user id), `tenant_id`, `tenant` (code), `email`, `user_type`, `sstamp` (security stamp), `role[]`, `permission[]`. Tokens are signed with HMAC-SHA256 (`Jwt:SigningKey`), with issuer `insurance-identity-service` and audience `insurance-platform`.
+**Access token claims:** `sub` (user id), `tenant_id`, `tenant` (code), `email`, `user_type`, `sstamp` (security stamp), `role[]` (role codes, e.g. `UNDERWRITER`), `permission[]`. Tokens are signed with HMAC-SHA256 (`Jwt:SigningKey`), with issuer `insurance-identity-service` and audience `insurance-platform`.
 
 **Errors** come back in `errors[0].extensions.code`:
 

@@ -11,7 +11,7 @@ public sealed record TenantSettings
 
     public bool MfaRequired { get; init; }
 
-    public int PasswordMinLength { get; init; } = 12;
+    public int PasswordMinLength { get; init; } = MinimumPasswordLength;
 
     public int MaxFailedLoginAttempts { get; init; } = 5;
 

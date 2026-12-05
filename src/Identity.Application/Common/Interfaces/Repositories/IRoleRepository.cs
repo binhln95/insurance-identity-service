@@ -12,5 +12,5 @@ public interface IRoleRepository : IRepository<Role, RoleId>
     /// <summary>Loads several roles with their permissions.</summary>
     Task<IReadOnlyList<Role>> ListByIdsAsync(IEnumerable<RoleId> ids, CancellationToken cancellationToken = default);
 
-    Task<bool> NameExistsAsync(TenantId? tenantId, string name, CancellationToken cancellationToken = default);
+    Task<bool> CodeExistsAsync(TenantId? tenantId, string code, CancellationToken cancellationToken = default);
 }

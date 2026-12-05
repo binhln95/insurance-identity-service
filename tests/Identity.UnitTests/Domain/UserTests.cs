@@ -122,7 +122,7 @@ public class UserTests
     public void System_role_can_be_assigned_in_any_tenant()
     {
         var user = ActiveUser();
-        var systemRole = Role.CreateSystemRole("platform_admin", null, Now);
+        var systemRole = Role.CreateSystemRole("PLATFORM_ADMIN", "Platform Admin", null, Now);
 
         user.AssignRole(systemRole, null, null, Now);
 

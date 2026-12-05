@@ -144,37 +144,55 @@ namespace Identity.Infrastructure.Persistence.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("01943d00-0000-7000-8000-000000000001"),
-                            Code = "tenant:read",
-                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "View tenants",
-                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Version = 1L
-                        },
-                        new
-                        {
-                            Id = new Guid("01943d00-0000-7000-8000-000000000002"),
-                            Code = "tenant:manage",
-                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Create, update and suspend tenants",
-                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Version = 1L
-                        },
-                        new
-                        {
                             Id = new Guid("01943d00-0000-7000-8000-000000000003"),
                             Code = "user:read",
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "View users",
+                            Description = "View users.",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Version = 1L
                         },
                         new
                         {
-                            Id = new Guid("01943d00-0000-7000-8000-000000000004"),
-                            Code = "user:manage",
+                            Id = new Guid("01943d00-0000-7000-8000-00000000000c"),
+                            Code = "user:create",
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Create, update, lock and delete users",
+                            Description = "Create users.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000000d"),
+                            Code = "user:update",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Update user information.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000000e"),
+                            Code = "user:lock",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Lock a user account.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000000f"),
+                            Code = "user:unlock",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Unlock a user account.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000010"),
+                            Code = "user:deactivate",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Deactivate a user account.",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Version = 1L
                         },
@@ -183,25 +201,178 @@ namespace Identity.Infrastructure.Persistence.Migrations
                             Id = new Guid("01943d00-0000-7000-8000-000000000005"),
                             Code = "role:read",
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "View roles and their permissions",
+                            Description = "View roles.",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Version = 1L
                         },
                         new
                         {
-                            Id = new Guid("01943d00-0000-7000-8000-000000000006"),
-                            Code = "role:manage",
+                            Id = new Guid("01943d00-0000-7000-8000-000000000011"),
+                            Code = "role:create",
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Create roles, change permissions, assign roles",
+                            Description = "Create roles.",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Version = 1L
                         },
                         new
                         {
-                            Id = new Guid("01943d00-0000-7000-8000-000000000007"),
-                            Code = "api_client:manage",
+                            Id = new Guid("01943d00-0000-7000-8000-000000000012"),
+                            Code = "role:update",
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Register and rotate API clients",
+                            Description = "Update roles.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000013"),
+                            Code = "role:delete",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Delete or deactivate eligible roles.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000014"),
+                            Code = "role:assign",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Assign a role to a user.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000015"),
+                            Code = "role:revoke",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Revoke a role from a user.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000016"),
+                            Code = "permission:read",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "View the permission catalog.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000017"),
+                            Code = "customer:read",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "View customer information.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000018"),
+                            Code = "customer:create",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Create a customer record.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000019"),
+                            Code = "customer:update",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Update customer information.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000001a"),
+                            Code = "customer:deactivate",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Deactivate a customer record.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000001b"),
+                            Code = "application:read",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "View insurance applications.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000001c"),
+                            Code = "application:create",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Create an insurance application.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000001d"),
+                            Code = "application:update",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Update an eligible application.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000001e"),
+                            Code = "application:submit",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Submit an application for processing.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000001f"),
+                            Code = "application:withdraw",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Withdraw an eligible application.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000020"),
+                            Code = "underwriting:review",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Review an application for underwriting.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000021"),
+                            Code = "underwriting:request_information",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Request additional information during underwriting.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000022"),
+                            Code = "underwriting:approve",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Approve an application from an underwriting perspective.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000023"),
+                            Code = "underwriting:reject",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Reject an application from an underwriting perspective.",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Version = 1L
                         },
@@ -210,16 +381,52 @@ namespace Identity.Infrastructure.Persistence.Migrations
                             Id = new Guid("01943d00-0000-7000-8000-000000000008"),
                             Code = "policy:read",
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "View insurance policies",
+                            Description = "View policies.",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Version = 1L
                         },
                         new
                         {
-                            Id = new Guid("01943d00-0000-7000-8000-000000000009"),
-                            Code = "policy:write",
+                            Id = new Guid("01943d00-0000-7000-8000-000000000024"),
+                            Code = "policy:issue",
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Create and change insurance policies",
+                            Description = "Issue a policy after required approvals.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000025"),
+                            Code = "policy:update",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Update eligible policy information.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000026"),
+                            Code = "policy:endorse",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Create or process a policy endorsement.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000027"),
+                            Code = "policy:renew",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Renew a policy.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000028"),
+                            Code = "policy:cancel",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Cancel a policy.",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Version = 1L
                         },
@@ -228,7 +435,52 @@ namespace Identity.Infrastructure.Persistence.Migrations
                             Id = new Guid("01943d00-0000-7000-8000-00000000000a"),
                             Code = "claim:read",
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "View claims",
+                            Description = "View claims.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000029"),
+                            Code = "claim:create",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Create a claim.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000002a"),
+                            Code = "claim:update",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Update eligible claim information.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000002b"),
+                            Code = "claim:submit",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Submit a claim for processing.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000002c"),
+                            Code = "claim:review",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Review a claim.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000002d"),
+                            Code = "claim:request_information",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Request additional claim information.",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Version = 1L
                         },
@@ -237,7 +489,151 @@ namespace Identity.Infrastructure.Persistence.Migrations
                             Id = new Guid("01943d00-0000-7000-8000-00000000000b"),
                             Code = "claim:approve",
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Approve or reject claims",
+                            Description = "Approve a claim, subject to business rules and approval limits.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000002e"),
+                            Code = "claim:reject",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Reject a claim, subject to business rules.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000002f"),
+                            Code = "claim:close",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Close a claim.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000030"),
+                            Code = "invoice:read",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "View invoices.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000031"),
+                            Code = "invoice:create",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Create invoices.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000032"),
+                            Code = "payment:read",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "View payment information.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000033"),
+                            Code = "payment:record",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Record a payment.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000034"),
+                            Code = "payment:reconcile",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Reconcile payment transactions.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000035"),
+                            Code = "refund:read",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "View refund information.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000036"),
+                            Code = "refund:create",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Create a refund request.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000037"),
+                            Code = "refund:approve",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Approve a refund, subject to approval limits.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000038"),
+                            Code = "audit:read",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "View audit events.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000001"),
+                            Code = "tenant:read",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "View tenants.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-000000000039"),
+                            Code = "tenant:create",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Create tenants.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000003a"),
+                            Code = "tenant:update",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Update tenant configuration.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000003b"),
+                            Code = "tenant:deactivate",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Deactivate a tenant.",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8000-00000000003c"),
+                            Code = "platform:configure",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Change platform-level configuration.",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Version = 1L
                         });
@@ -248,6 +644,12 @@ namespace Identity.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
                         .HasColumnName("id");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("code");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
@@ -284,13 +686,125 @@ namespace Identity.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_roles");
 
-                    b.HasIndex("TenantId", "Name")
+                    b.HasIndex("TenantId", "Code")
                         .IsUnique()
-                        .HasDatabaseName("ix_roles_tenant_id_name");
+                        .HasDatabaseName("ix_roles_tenant_id_code");
 
-                    NpgsqlIndexBuilderExtensions.AreNullsDistinct(b.HasIndex("TenantId", "Name"), false);
+                    NpgsqlIndexBuilderExtensions.AreNullsDistinct(b.HasIndex("TenantId", "Code"), false);
 
                     b.ToTable("roles", "identity");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8001-000000000001"),
+                            Code = "CUSTOMER",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "External customer who manages their own applications, policies, claims and billing information.",
+                            IsSystem = true,
+                            Name = "Customer",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8001-000000000002"),
+                            Code = "BROKER",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "External broker or intermediary who works with customers and applications assigned to them.",
+                            IsSystem = true,
+                            Name = "Broker",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8001-000000000003"),
+                            Code = "UNDERWRITER",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Reviews insurance applications and assesses risk.",
+                            IsSystem = true,
+                            Name = "Underwriter",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8001-000000000004"),
+                            Code = "POLICY_OFFICER",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Performs policy issuance and policy servicing operations.",
+                            IsSystem = true,
+                            Name = "Policy Officer",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8001-000000000005"),
+                            Code = "CLAIMS_OFFICER",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Reviews and processes claims within assigned authority.",
+                            IsSystem = true,
+                            Name = "Claims Officer",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8001-000000000006"),
+                            Code = "CLAIMS_MANAGER",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Supervises claims processing and performs authorized claim decisions.",
+                            IsSystem = true,
+                            Name = "Claims Manager",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8001-000000000007"),
+                            Code = "FINANCE_OFFICER",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Handles invoices, payment records, reconciliation and refund requests.",
+                            IsSystem = true,
+                            Name = "Finance Officer",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8001-000000000008"),
+                            Code = "TENANT_ADMIN",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Manages users and access configuration within one tenant.",
+                            IsSystem = true,
+                            Name = "Tenant Admin",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8001-000000000009"),
+                            Code = "PLATFORM_ADMIN",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Manages platform-level configuration and tenant administration capabilities.",
+                            IsSystem = true,
+                            Name = "Platform Admin",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        },
+                        new
+                        {
+                            Id = new Guid("01943d00-0000-7000-8001-00000000000a"),
+                            Code = "COMPLIANCE_OFFICER",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Reads business and audit information for compliance and oversight.",
+                            IsSystem = true,
+                            Name = "Compliance Officer",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Version = 1L
+                        });
                 });
 
             modelBuilder.Entity("Identity.Domain.Roles.RolePermission", b =>
@@ -310,6 +824,478 @@ namespace Identity.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("ix_role_permissions_permission_id");
 
                     b.ToTable("role_permissions", "identity");
+
+                    b.HasData(
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000001"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000017")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000001"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000001c")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000001"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000001b")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000001"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000001d")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000001"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000001e")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000001"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000001f")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000001"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000008")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000001"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000029")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000001"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000000a")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000001"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000002b")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000001"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000030")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000001"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000032")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000002"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000017")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000002"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000018")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000002"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000019")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000002"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000001c")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000002"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000001b")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000002"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000001d")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000002"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000001e")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000002"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000008")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000002"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000000a")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000002"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000030")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000003"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000017")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000003"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000001b")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000003"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000020")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000003"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000021")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000003"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000022")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000003"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000023")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000003"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000008")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000004"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000017")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000004"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000001b")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000004"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000008")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000004"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000024")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000004"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000025")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000004"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000026")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000004"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000027")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000004"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000028")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000004"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000030")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000005"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000017")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000005"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000008")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000005"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000000a")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000005"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000029")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000005"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000002a")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000005"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000002c")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000005"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000002d")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000006"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000017")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000006"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000008")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000006"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000000a")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000006"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000029")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000006"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000002a")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000006"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000002c")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000006"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000002d")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000006"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000000b")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000006"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000002e")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000006"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000002f")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000007"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000017")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000007"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000008")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000007"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000030")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000007"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000031")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000007"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000032")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000007"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000033")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000007"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000034")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000007"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000035")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000007"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000036")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000008"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000003")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000008"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000000c")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000008"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000000d")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000008"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000000e")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000008"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000000f")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000008"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000010")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000008"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000005")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000008"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000014")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000008"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000015")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000008"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000016")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000008"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000038")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000009"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000001")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000009"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000039")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000009"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000003a")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000009"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000003b")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000009"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000005")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000009"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000011")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000009"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000012")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000009"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000013")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000009"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000016")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000009"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000003c")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-000000000009"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000038")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-00000000000a"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000017")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-00000000000a"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000001b")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-00000000000a"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000008")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-00000000000a"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-00000000000a")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-00000000000a"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000030")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-00000000000a"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000032")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-00000000000a"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000035")
+                        },
+                        new
+                        {
+                            RoleId = new Guid("01943d00-0000-7000-8001-00000000000a"),
+                            PermissionId = new Guid("01943d00-0000-7000-8000-000000000038")
+                        });
                 });
 
             modelBuilder.Entity("Identity.Domain.Sessions.RefreshToken", b =>

@@ -21,9 +21,9 @@ internal sealed class RoleRepository(IdentityDbContext db) : Repository<Role, Ro
         return await Query.AsNoTracking().Where(r => wanted.Contains(r.Id)).ToListAsync(cancellationToken);
     }
 
-    public Task<bool> NameExistsAsync(TenantId? tenantId, string name, CancellationToken cancellationToken = default)
+    public Task<bool> CodeExistsAsync(TenantId? tenantId, string code, CancellationToken cancellationToken = default)
     {
-        var normalized = name.Trim().ToLowerInvariant();
-        return Set.AnyAsync(r => r.TenantId == tenantId && r.Name == normalized, cancellationToken);
+        var normalized = Role.NormalizeCode(code);
+        return Set.AnyAsync(r => r.TenantId == tenantId && r.Code == normalized, cancellationToken);
     }
 }

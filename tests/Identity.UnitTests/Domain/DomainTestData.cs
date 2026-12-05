@@ -22,6 +22,6 @@ internal static class DomainTestData
         return user;
     }
 
-    public static Role TenantRole(Tenant tenant, string name = "underwriter") =>
-        Role.CreateTenantRole(tenant.Id, name, null, Now);
+    public static Role TenantRole(Tenant tenant, string code = "UNDERWRITER", string name = "Underwriter") =>
+        Role.CreateTenantRole(tenant.Id, code, name, null, Now);
 }
