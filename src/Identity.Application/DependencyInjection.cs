@@ -1,5 +1,6 @@
 using FluentValidation;
 using Identity.Application.Common.Behaviors;
+using Identity.Application.Features.Auth.Common;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Identity.Application;
@@ -20,6 +21,10 @@ public static class DependencyInjection
         });
 
         services.AddValidatorsFromAssembly(assembly, includeInternalTypes: true);
+
+        services.AddScoped<AccountLookup>();
+        services.AddScoped<SessionService>();
+        services.AddScoped<OneTimeTokenService>();
 
         return services;
     }

@@ -5,6 +5,9 @@ public abstract class Entity<TId> : IEquatable<Entity<TId>>
 {
     protected Entity(TId id) => Id = id;
 
+    // Required by EF Core for materialization.
+    protected Entity() => Id = default!;
+
     public TId Id { get; protected set; }
 
     public bool Equals(Entity<TId>? other) =>

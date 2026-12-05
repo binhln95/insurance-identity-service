@@ -12,6 +12,8 @@ public static class DependencyInjection
             // gateway (insurance-graphql-gateway) can compose it into the supergraph.
             .AddApolloFederation()
             .AddQueryType<Query>()
+            .AddMutationType<Mutation>()
+            .AddAuthorization()
             .AddErrorFilter<ApplicationErrorFilter>()
             .ModifyRequestOptions(options =>
                 options.IncludeExceptionDetails = environment.IsDevelopment());

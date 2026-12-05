@@ -8,7 +8,7 @@ namespace Identity.Api.GraphQL;
 /// GraphQL resolvers stay thin: map arguments to a MediatR request and send it.
 /// Business logic lives in Identity.Application.
 /// </summary>
-public sealed class Query
+public sealed partial class Query
 {
     public async Task<string> Ping(
         string message,

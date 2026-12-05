@@ -9,6 +9,8 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__IdentityDb: "Host=identity-db;Port=5432;Database=identity;Username=postgres;Password=postgres"
+      Database__ApplyMigrationsOnStartup: "true"
+      Database__SeedDevelopmentData: "true"
     depends_on:
       identity-db:
         condition: service_healthy
